@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitAI - Smart Profile Analytics</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div id="authGateway" class="auth-gateway">
+        <div class="auth-box">
+            <div class="auth-logo">
+                <i class="fab fa-github"></i>
+                <h2>Welcome to GitAI</h2>
+                <p>Analyze your engineering DNA</p>
+            </div>
+            
+            <form id="loginForm" class="auth-form">
+                <h3>Login to your account</h3>
+                <div class="input-group">
+                    <label for="loginUser"><i class="fas fa-user"></i> Username</label>
+                    <input type="text" id="loginUser" required placeholder="e.g., GuestDeveloper">
+                </div>
+                <div class="input-group">
+                    <label for="loginPass"><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="loginPass" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="auth-submit-btn">Login</button>
+                <p class="form-toggle-text">Don't have an account? <span id="toSignUp">Sign Up</span></p>
+            </form>
+
+            <form id="signupForm" class="auth-form hidden">
+                <h3>Create an account</h3>
+                <div class="input-group">
+                    <label for="signupUser"><i class="fas fa-user"></i> Choose Username</label>
+                    <input type="text" id="signupUser" required placeholder="e.g., DevWizard">
+                </div>
+                <div class="input-group">
+                    <label for="signupEmail"><i class="fas fa-envelope"></i> Email Address</label>
+                    <input type="email" id="signupEmail" required placeholder="dev@example.com">
+                </div>
+                <div class="input-group">
+                    <label for="signupPass"><i class="fas fa-lock"></i> Create Password</label>
+                    <input type="password" id="signupPass" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="auth-submit-btn">Continue</button>
+                <p class="form-toggle-text">Already registered? <span id="toLogin">Log In</span></p>
+            </form>
+
+            <form id="onboardingForm" class="auth-form hidden">
+                <h3>Set Up Your Profile</h3>
+                <div class="input-group">
+                    <label for="onboardName"><i class="fas fa-id-card"></i> Full Name</label>
+                    <input type="text" id="onboardName" required placeholder="Naina">
+                </div>
+                <div class="input-group">
+                    <label for="onboardStatus"><i class="fas fa-graduation-cap"></i> Current Status</label>
+                    <select id="onboardStatus" required style="background: var(--bg-main); border: 1px solid var(--bg-border); border-radius: 6px; padding: 10px; color: #fff;">
+                        <option value="student">Student</option>
+                        <option value="working">Working Professional</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="onboardBio"><i class="fas fa-pen"></i> Profile Bio</label>
+                    <input type="text" id="onboardBio" placeholder="Cloud developer, writer, UI explorer...">
+                </div>
+                <div class="input-group">
+                    <label for="onboardRepos"><i class="fas fa-code-branch"></i> Number of Repositories</label>
+                    <input type="number" id="onboardRepos" min="0" default="0" placeholder="0">
+                </div>
+                <div class="input-group">
+                    <label for="onboardLinkedin"><i class="fab fa-linkedin"></i> LinkedIn URL</label>
+                    <input type="text" id="onboardLinkedin" placeholder="https://linkedin.com/in/username">
+                </div>
+                <button type="submit" class="auth-submit-btn">Complete & Analyze Profile</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="magnifierOverlay" class="magnifier-overlay hidden">
+        <div class="magnifier-box">
+            <div class="pulse-ring"></div>
+            <i class="fas fa-search-code magnifier-icon"></i>
+            <h3>Scanning Engineering DNA...</h3>
+            <p>GitAI is crunching your parameters to map your scores.</p>
+        </div>
+    </div>
+
+    <div id="appContent" class="hidden">
+        <header class="navbar">
+            <div class="logo">
+                <i class="fab fa-github"></i> <span>GitAI Hub</span>
+            </div>
+            <div class="auth-section" id="authSection"></div>
+        </header>
+
+        <main class="container">
+            <section class="search-section">
+                <div class="mascot-container">
+                    <div class="mascot-bot">
+                        <i class="fas fa-robot animate-bounce"></i>
+                    </div>
+                    <div class="mascot-bubble">
+                        <p id="mascotText">Welcome to your core matrix deck! Let's examine your baseline engineering footprint.</p>
+                    </div>
+                </div>
+
+                <div class="search-bar">
+                    <input type="text" id="githubUrl" placeholder="Enter anyone's GitHub URL or Account Handle to judge them..." aria-label="GitHub Profile URL">
+                    <button id="analyzeBtn"><i class="fas fa-search"></i> Analyze Account</button>
+                </div>
+            </section>
+
+            <div class="loader-container hidden" id="loader">
+                <div class="spinner"></div>
+                <p>🤖 GitAI Scanning Core Matrix...</p>
+            </div>
+
+            <div class="dashboard-grid hidden" id="dashboard">
+                
+                <aside class="sidebar-cards">
+                    <div class="card profile-card">
+                        <img id="userAvatar" src="" alt="User Avatar" class="avatar">
+                        <h2 id="userName">User Name</h2>
+                        <p id="userLogin">@username</p>
+                        <p id="userBio" class="bio">Profile bio goes here...</p>
+                        <div class="profile-stats">
+                            <span><i class="fas fa-users"></i> <strong id="followersCount">0</strong> followers</span>
+                            <span><i class="fas fa-star"></i> <strong id="followingCount">0</strong> following</span>
+                        </div>
+                    </div>
+
+                    <div class="card score-card">
+                        <h3>GitAI Analytics Rank: <span style="color:var(--accent-glow); font-weight:bold;" id="rankDisplay">Ghost</span></h3>
+                        <div class="score-display">
+                            <span id="scoreNumber" class="score-num">0</span><span class="score-total">/100</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div id="scoreProgressBar" class="progress-bar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </aside>
+
+                <section class="main-content-cards">
+                    <div class="card ai-card">
+                        <h3><i class="fas fa-brain text-accent"></i> AI Recommendations Engine</h3>
+                        <div class="ai-flex-container">
+                            <div class="ai-box strengths">
+                                <h4><i class="fas fa-check-circle text-success"></i> Strengths</h4>
+                                <ul id="strengthsList"></ul>
+                            </div>
+                            <div class="ai-box suggestions">
+                                <h4><i class="fas fa-lightbulb text-warning"></i> Suggestions</h4>
+                                <ul id="suggestionsList"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card recommendations-card" id="educationRecommendationsCard">
+                        <h3><i class="fas fa-graduation-cap text-accent"></i> Recommended for your Background</h3>
+                        <p id="recommendationContext" style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 15px;"></p>
+                        <div class="smart-rec-container" id="smartRecContainer"></div>
+                    </div>
+
+                    <div class="card top-repo-card" id="topRepoCard">
+                        <div class="card-badge">⭐ Top Repository</div>
+                        <h3 id="topRepoName">Repository Name</h3>
+                        <p id="topRepoDesc">Repository description...</p>
+                        <div class="repo-meta">
+                            <span id="topRepoLang"><i class="fas fa-circle language-dot"></i> Code</span>
+                            <span><i class="fas fa-star"></i> <span id="topRepoStars">0</span></span>
+                            <span><i class="fas fa-code-branch"></i> <span id="topRepoForks">0</span></span>
+                        </div>
+                    </div>
+
+                    <div class="grid-heading">
+                        <h3>Repository Footprints</h3>
+                    </div>
+
+                    <div class="repo-grid" id="repoGrid"></div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
